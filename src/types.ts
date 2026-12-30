@@ -14,7 +14,7 @@ export interface TrackingEvent {
 }
 
 export interface ShipmentRecord {
-  trackingCode: string; // 11-character alphanumeric code
+  trackingCode: string; // 13-character alphanumeric code
   status: ShipmentStatus;
   createdAt: string;
   details: {

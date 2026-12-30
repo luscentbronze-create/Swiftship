@@ -36,7 +36,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onTrack, isLoading }) => {
     const validation = validateTrackingCode(code);
     if (!validation.isValid || !validation.normalizedCode) {
       setErrorMessage(
-        validation.error || 'Please enter a valid 11-character alphanumeric tracking code.'
+        validation.error || 'Please enter a valid 13-character alphanumeric tracking code.'
       );
       return;
     }
@@ -46,24 +46,18 @@ export const HomeView: React.FC<HomeViewProps> = ({ onTrack, isLoading }) => {
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const rawVal = e.target.value;
-    const cleaned = rawVal.replace(/[^a-zA-Z0-9]/g, '').slice(0, 11).toUpperCase();
+    const cleaned = rawVal.replace(/[^a-zA-Z0-9]/g, '').slice(0, 13).toUpperCase();
     setCode(cleaned);
     if (errorMessage) {
       setErrorMessage(null);
     }
   };
 
-  const handleSampleClick = (sampleCode: string) => {
-    setCode(sampleCode);
-    setErrorMessage(null);
-    onTrack(sampleCode);
-  };
-
   // 5 FAQ Questions specified by user
   const faqs = [
     {
       question: 'How do I track my shipment?',
-      shortAnswer: 'Locate your 11-character alphanumeric tracking code and search above.',
+      shortAnswer: 'Locate your 13-character alphanumeric tracking code and search above.',
       content: (
         <div className="space-y-3 text-slate-600 text-sm leading-relaxed">
           <p>
@@ -71,10 +65,10 @@ export const HomeView: React.FC<HomeViewProps> = ({ onTrack, isLoading }) => {
           </p>
           <ol className="list-decimal pl-5 space-y-2 text-slate-600 text-xs sm:text-sm">
             <li>
-              <strong className="text-slate-900">Locate your tracking code:</strong> Find the 11-character alphanumeric code (e.g., <code className="bg-slate-100 px-1.5 py-0.5 rounded text-slate-800 font-mono border border-slate-200 font-semibold">TRK7A92X4B1</code>) on your shipping receipt, consignment invoice, or email notification.
+              <strong className="text-slate-900">Locate your tracking code:</strong> Find the 13-character alphanumeric code (e.g., <code className="bg-slate-100 px-1.5 py-0.5 rounded text-slate-800 font-mono border border-slate-200 font-semibold">TRK7A92X4B19C</code>) on your shipping receipt, consignment invoice, or email notification.
             </li>
             <li>
-              <strong className="text-slate-900">Enter the code:</strong> Type or paste the 11 characters into the search box on the homepage or the Track Shipment page.
+              <strong className="text-slate-900">Enter the code:</strong> Type or paste the 13 characters into the search box on the homepage or the Track Shipment page.
             </li>
             <li>
               <strong className="text-slate-900">Click "Track Shipment":</strong> You will instantly view your real-time shipment status, live timeline progress, origin/destination hubs, estimated delivery schedule, and past checkpoint scans.
@@ -145,7 +139,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onTrack, isLoading }) => {
             If your code returns a not-found error, please check the following:
           </p>
           <ul className="list-disc pl-5 space-y-1.5 text-slate-600">
-            <li>Ensure the tracking code is exactly <strong>11 characters</strong> with both numbers and letters (e.g., <span className="bg-slate-100 px-1 py-0.5 rounded text-slate-900 font-mono font-semibold">TRK7A92X4B1</span>).</li>
+            <li>Ensure the tracking code is exactly <strong>13 characters</strong> with both numbers and letters (e.g., <span className="bg-slate-100 px-1 py-0.5 rounded text-slate-900 font-mono font-semibold">TRK7A92X4B19C</span>).</li>
             <li>Check for accidental spaces, hyphens, or transposed characters like the number 0 and letter O.</li>
             <li>If your order was placed within the last 30 minutes, the carrier may still be finalizing the electronic manifest. Please allow a brief interval and retry.</li>
           </ul>
@@ -166,7 +160,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onTrack, isLoading }) => {
       shortAnswer: 'Address adjustments can be requested prior to the out-for-delivery milestone.',
       content: (
         <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-          Yes. If your package is still in the <em className="text-slate-800">Shipment Created</em>, <em className="text-slate-800">Processing</em>, or <em className="text-slate-800">In Transit</em> stages, you can request an address correction or hold for pickup by contacting our 24/7 customer support desk with your 11-character tracking code and proof of identity. Once a shipment is marked <em className="text-slate-800">Out for Delivery</em>, re-routing is no longer possible for that delivery cycle.
+          Yes. If your package is still in the <em className="text-slate-800">Shipment Created</em>, <em className="text-slate-800">Processing</em>, or <em className="text-slate-800">In Transit</em> stages, you can request an address correction or hold for pickup by contacting our 24/7 customer support desk with your 13-character tracking code and proof of identity. Once a shipment is marked <em className="text-slate-800">Out for Delivery</em>, re-routing is no longer possible for that delivery cycle.
         </p>
       ),
     },
@@ -207,7 +201,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onTrack, isLoading }) => {
 
             {/* Description */}
             <p className="text-sm sm:text-base md:text-lg text-slate-300 font-normal leading-relaxed mb-9 sm:mb-10 max-w-xl">
-              Enter your 11-character alphanumeric tracking code to view your shipment information and delivery status.
+              Enter your 13-character alphanumeric tracking code to view your shipment information and delivery status.
             </p>
 
             {/* Search Input and Button Form - Side by Side on Desktop */}
@@ -220,8 +214,8 @@ export const HomeView: React.FC<HomeViewProps> = ({ onTrack, isLoading }) => {
                     type="text"
                     value={code}
                     onChange={handleInputChange}
-                    placeholder="Enter 11-character tracking code (e.g. TRK7A92X4B1)"
-                    maxLength={11}
+                    placeholder="Enter 13-character tracking code (e.g. TRK7A92X4B19C)"
+                    maxLength={13}
                     autoComplete="off"
                     spellCheck="false"
                     className="w-full h-13 sm:h-14 px-5 rounded-lg bg-white text-slate-900 placeholder:text-slate-400 text-sm sm:text-base font-normal tracking-wide shadow-lg border border-transparent focus:border-[#FFE600] focus:outline-none uppercase"
@@ -269,25 +263,6 @@ export const HomeView: React.FC<HomeViewProps> = ({ onTrack, isLoading }) => {
                   <span>{errorMessage}</span>
                 </div>
               )}
-
-              {/* Sample test code quick chips */}
-              <div className="pt-2.5 flex items-center gap-2.5 flex-wrap text-xs text-slate-400">
-                <span>Quick demo:</span>
-                <button
-                  type="button"
-                  onClick={() => handleSampleClick('TRK7A92X4B1')}
-                  className="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-slate-200 font-mono text-xs transition-colors cursor-pointer"
-                >
-                  TRK7A92X4B1 (In Transit)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleSampleClick('8F2K91M7Q4Z')}
-                  className="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-slate-200 font-mono text-xs transition-colors cursor-pointer"
-                >
-                  8F2K91M7Q4Z (Out for Delivery)
-                </button>
-              </div>
             </form>
           </div>
         </div>

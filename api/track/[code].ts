@@ -25,7 +25,20 @@ export default async function handler(req: any, res: any) {
     });
   }
 
-  const normalizedCode = rawCode.trim().toUpperCase();
+  const trimmed = rawCode.trim();
+  const hasLetter = /[A-Za-z]/.test(trimmed);
+  const hasNumber = /[0-9]/.test(trimmed);
+
+  if (trimmed.length !== 13 || !/^[A-Za-z0-9]{13}$/.test(trimmed) || !hasLetter || !hasNumber) {
+    return res.status(400).json({
+      success: false,
+      error: 'INVALID_FORMAT',
+      message: 'Invalid Tracking Code Format',
+      details: 'Please enter a valid 13-character alphanumeric tracking code.',
+    });
+  }
+
+  const normalizedCode = trimmed.toUpperCase();
 
   const supabaseUrl =
     process.env.VITE_SUPABASE_URL ||

@@ -184,8 +184,9 @@ export const ContactView: React.FC<ContactViewProps> = ({ onTrackNavigate }) => 
                 id="contact-tracking-code"
                 type="text"
                 value={trackingCode}
-                onChange={(e) => setTrackingCode(e.target.value.toUpperCase().slice(0, 11))}
-                placeholder="e.g. TRK7A92X4B1"
+                onChange={(e) => setTrackingCode(e.target.value.toUpperCase().slice(0, 13))}
+                maxLength={13}
+                placeholder="e.g. TRK7A92X4B19C"
                 className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm placeholder:text-slate-400 focus:outline-none focus:border-[#FFE600] uppercase font-mono"
               />
             </div>

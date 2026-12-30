@@ -60,12 +60,12 @@ export const FaqView: React.FC<FaqViewProps> = ({ onTrackNavigate }) => {
     {
       id: 'track-code',
       category: 'tracking',
-      question: 'Where do I find my 11-character tracking code?',
+      question: 'Where do I find my 13-character tracking code?',
       shortSummary: 'Found in your booking confirmation email, SMS alert, or shipping dispatch bill.',
       content: (
         <div className="space-y-3 text-slate-600 text-sm leading-relaxed">
           <p>
-            Every Primeway Express shipment is assigned a unique <strong className="text-slate-900">11-character alphanumeric code</strong> (for example, <code className="px-2 py-0.5 rounded bg-slate-100 font-mono text-slate-900 font-bold text-xs border border-slate-200">TRK7A92X4B1</code> or <code className="px-2 py-0.5 rounded bg-slate-100 font-mono text-slate-900 font-bold text-xs border border-slate-200">8F2K91M7Q4Z</code>).
+            Every Primeway Express shipment is assigned a unique <strong className="text-slate-900">13-character alphanumeric code</strong> (for example, <code className="px-2 py-0.5 rounded bg-slate-100 font-mono text-slate-900 font-bold text-xs border border-slate-200">TRK7A92X4B19C</code> or <code className="px-2 py-0.5 rounded bg-slate-100 font-mono text-slate-900 font-bold text-xs border border-slate-200">8F2K91M7Q4Z2P</code>).
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
             <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
@@ -173,7 +173,7 @@ export const FaqView: React.FC<FaqViewProps> = ({ onTrackNavigate }) => {
             If your code returns a not-found notice, check the following common causes:
           </p>
           <ul className="list-disc pl-5 space-y-1.5 text-xs text-slate-600">
-            <li><strong>Exact length:</strong> Codes must be exactly 11 characters (no dashes, spaces, or slashes).</li>
+            <li><strong>Exact length:</strong> Codes must be exactly 13 characters (no dashes, spaces, or slashes).</li>
             <li><strong>Similar characters:</strong> Check for common mix-ups between the letter <code className="text-slate-900 font-bold font-mono">O</code> and zero <code className="text-slate-900 font-bold font-mono">0</code>, or the letter <code className="text-slate-900 font-bold font-mono">I</code> and number <code className="text-slate-900 font-bold font-mono">1</code>.</li>
             <li><strong>Processing latency:</strong> Newly generated consignments can take 15–30 minutes to propagate to the public lookup gateway.</li>
           </ul>

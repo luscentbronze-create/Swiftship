@@ -33,13 +33,17 @@ CREATE INDEX IF NOT EXISTS idx_admin_users_auth_id ON public.admin_users (auth_u
 -- ============================================================================
 CREATE TABLE IF NOT EXISTS public.shipments (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    tracking_code VARCHAR(11) UNIQUE NOT NULL,
+    tracking_code VARCHAR(13) UNIQUE NOT NULL,
     status VARCHAR(30) NOT NULL DEFAULT 'Shipment Created' 
         CHECK (status IN ('Shipment Created', 'Processing', 'In Transit', 'Out for Delivery', 'Delivered')),
     created_by UUID REFERENCES public.admin_users(id) ON DELETE SET NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc'::text, now()),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc'::text, now()),
-    CONSTRAINT chk_tracking_code_format CHECK (tracking_code ~ '^[A-Za-z0-9]{11}$')
+    CONSTRAINT chk_tracking_code_format CHECK (
+        tracking_code ~ '^[A-Za-z0-9]{13}$'
+        AND tracking_code ~ '[A-Za-z]'
+        AND tracking_code ~ '[0-9]'
+    )
 );
 
 -- Fast indexes for tracking lookups
@@ -412,10 +416,10 @@ BEGIN
     ON CONFLICT (email) DO NOTHING;
 
     -- -------------------------------------------------------------
-    -- Shipment 1: TRK7A92X4B1 (Laptop - In Transit)
+    -- Shipment 1: TRK7A92X4B19C (Laptop - In Transit)
     -- -------------------------------------------------------------
     INSERT INTO public.shipments (id, tracking_code, status, created_at)
-    VALUES (v_s1_id, 'TRK7A92X4B1', 'In Transit', '2026-09-10T08:30:00Z')
+    VALUES (v_s1_id, 'TRK7A92X4B19C', 'In Transit', '2026-09-10T08:30:00Z')
     ON CONFLICT (tracking_code) DO NOTHING;
 
     INSERT INTO public.shipment_details (shipment_id, product, quantity, transportation_method, departure_date, estimated_delivery, carrier, weight, origin, destination)
@@ -448,10 +452,10 @@ BEGIN
     (v_s1_id, 'Shipment Created', 'Sep 10, 2026', '11:15 GMT', 'San Jose Logistics Hub', 'Electronic shipping data received. Cargo prepared for dispatch.', 1);
 
     -- -------------------------------------------------------------
-    -- Shipment 2: 8F2K91M7Q4Z (Medical Diagnostic Kit - Out for Delivery)
+    -- Shipment 2: 8F2K91M7Q4Z2P (Medical Diagnostic Kit - Out for Delivery)
     -- -------------------------------------------------------------
     INSERT INTO public.shipments (id, tracking_code, status, created_at)
-    VALUES (v_s2_id, '8F2K91M7Q4Z', 'Out for Delivery', '2026-09-14T06:00:00Z')
+    VALUES (v_s2_id, '8F2K91M7Q4Z2P', 'Out for Delivery', '2026-09-14T06:00:00Z')
     ON CONFLICT (tracking_code) DO NOTHING;
 
     INSERT INTO public.shipment_details (shipment_id, product, quantity, transportation_method, departure_date, estimated_delivery, carrier, weight, origin, destination)
@@ -485,10 +489,10 @@ BEGIN
     (v_s2_id, 'Shipment Created', 'Sep 14, 2026', '08:45 GMT', 'Boston Express Terminal', 'Booking confirmed and high-priority tracking label affixed.', 1);
 
     -- -------------------------------------------------------------
-    -- Shipment 3: 9C4H82X1P7M (High-End Server Rack - Delivered)
+    -- Shipment 3: 9C4H82X1P7M3D (High-End Server Rack - Delivered)
     -- -------------------------------------------------------------
     INSERT INTO public.shipments (id, tracking_code, status, created_at)
-    VALUES (v_s3_id, '9C4H82X1P7M', 'Delivered', '2026-09-01T09:00:00Z')
+    VALUES (v_s3_id, '9C4H82X1P7M3D', 'Delivered', '2026-09-01T09:00:00Z')
     ON CONFLICT (tracking_code) DO NOTHING;
 
     INSERT INTO public.shipment_details (shipment_id, product, quantity, transportation_method, departure_date, estimated_delivery, carrier, weight, origin, destination)
@@ -523,10 +527,10 @@ BEGIN
     (v_s3_id, 'Shipment Created', 'Sep 01, 2026', '10:00 GMT', 'Austin Freight Terminal', 'Bill of Lading issued and dispatch scheduled.', 1);
 
     -- -------------------------------------------------------------
-    -- Shipment 4: 3B8R55K2W9T (Solar Inverters & Batteries - Processing)
+    -- Shipment 4: 3B8R55K2W9T6L (Solar Inverters & Batteries - Processing)
     -- -------------------------------------------------------------
     INSERT INTO public.shipments (id, tracking_code, status, created_at)
-    VALUES (v_s4_id, '3B8R55K2W9T', 'Processing', '2026-09-17T11:00:00Z')
+    VALUES (v_s4_id, '3B8R55K2W9T6L', 'Processing', '2026-09-17T11:00:00Z')
     ON CONFLICT (tracking_code) DO NOTHING;
 
     INSERT INTO public.shipment_details (shipment_id, product, quantity, transportation_method, departure_date, estimated_delivery, carrier, weight, origin, destination)

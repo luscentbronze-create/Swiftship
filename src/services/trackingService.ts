@@ -11,7 +11,7 @@ export interface ValidationResult {
 
 /**
  * Validates that tracking code is:
- * - Exactly 11 alphanumeric characters
+ * - Exactly 13 alphanumeric characters
  * - Contains both letters and numbers
  * - No spaces or special characters
  */
@@ -21,24 +21,24 @@ export function validateTrackingCode(rawCode: string): ValidationResult {
   if (!trimmed) {
     return {
       isValid: false,
-      error: 'Please enter a valid 11-character alphanumeric tracking code.',
+      error: 'Please enter a valid 13-character alphanumeric tracking code.',
     };
   }
 
   // Check character count
-  if (trimmed.length !== 11) {
+  if (trimmed.length !== 13) {
     return {
       isValid: false,
-      error: 'Please enter a valid 11-character alphanumeric tracking code.',
+      error: 'Please enter a valid 13-character alphanumeric tracking code.',
     };
   }
 
   // Check only alphanumeric
-  const isAlphaNumeric = /^[a-zA-Z0-9]{11}$/.test(trimmed);
+  const isAlphaNumeric = /^[a-zA-Z0-9]{13}$/.test(trimmed);
   if (!isAlphaNumeric) {
     return {
       isValid: false,
-      error: 'Please enter a valid 11-character alphanumeric tracking code.',
+      error: 'Please enter a valid 13-character alphanumeric tracking code.',
     };
   }
 
@@ -49,7 +49,7 @@ export function validateTrackingCode(rawCode: string): ValidationResult {
   if (!hasLetter || !hasNumber) {
     return {
       isValid: false,
-      error: 'Please enter a valid 11-character alphanumeric tracking code.',
+      error: 'Please enter a valid 13-character alphanumeric tracking code.',
     };
   }
 
@@ -71,7 +71,7 @@ export async function lookupShipment(rawCode: string): Promise<LookupResponse> {
       success: false,
       error: 'INVALID_FORMAT',
       message: 'Invalid Tracking Code Format',
-      details: validation.error || 'Please enter a valid 11-character alphanumeric tracking code.',
+      details: validation.error || 'Please enter a valid 13-character alphanumeric tracking code.',
     };
   }
 

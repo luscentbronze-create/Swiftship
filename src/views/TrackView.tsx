@@ -28,7 +28,7 @@ export const TrackView: React.FC<TrackViewProps> = ({ onTrack, isLoading }) => {
               Track Your Shipment
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 mt-2 max-w-md mx-auto leading-relaxed">
-              Enter your 11-character alphanumeric tracking code to view your shipment information and delivery status.
+              Enter your 13-character alphanumeric tracking code to view your shipment information and delivery status.
             </p>
           </div>
 

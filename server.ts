@@ -51,13 +51,13 @@ async function startServer() {
     const rawCode = req.params.code;
     const trimmed = (rawCode || '').trim();
 
-    // Enforce 11-character alphanumeric with both letters & digits
-    if (trimmed.length !== 11 || !/^[A-Za-z0-9]{11}$/.test(trimmed)) {
+    // Enforce 13-character alphanumeric with both letters & digits
+    if (trimmed.length !== 13 || !/^[A-Za-z0-9]{13}$/.test(trimmed)) {
       return res.status(400).json({
         success: false,
         error: 'INVALID_FORMAT',
         message: 'Invalid Tracking Code Format',
-        details: 'Please enter a valid 11-character alphanumeric tracking code.',
+        details: 'Please enter a valid 13-character alphanumeric tracking code.',
       });
     }
 
@@ -68,7 +68,7 @@ async function startServer() {
         success: false,
         error: 'INVALID_FORMAT',
         message: 'Invalid Tracking Code Format',
-        details: 'Please enter a valid 11-character alphanumeric tracking code.',
+        details: 'Please enter a valid 13-character alphanumeric tracking code.',
       });
     }
 

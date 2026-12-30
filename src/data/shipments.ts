@@ -2,7 +2,7 @@ import { ShipmentRecord, CustomerShipmentView } from '../types.ts';
 
 export const ADMIN_SHIPMENT_DATABASE: ShipmentRecord[] = [
   {
-    trackingCode: 'TRK7A92X4B1',
+    trackingCode: 'TRK7A92X4B19C',
     status: 'In Transit',
     createdAt: '2026-09-10T08:30:00Z',
     details: {
@@ -72,7 +72,7 @@ export const ADMIN_SHIPMENT_DATABASE: ShipmentRecord[] = [
     ],
   },
   {
-    trackingCode: '8F2K91M7Q4Z',
+    trackingCode: '8F2K91M7Q4Z2P',
     status: 'Out for Delivery',
     createdAt: '2026-09-14T06:00:00Z',
     details: {
@@ -152,7 +152,7 @@ export const ADMIN_SHIPMENT_DATABASE: ShipmentRecord[] = [
     ],
   },
   {
-    trackingCode: '9C4H82X1P7M',
+    trackingCode: '9C4H82X1P7M3D',
     status: 'Delivered',
     createdAt: '2026-09-01T09:00:00Z',
     details: {
@@ -236,7 +236,7 @@ export const ADMIN_SHIPMENT_DATABASE: ShipmentRecord[] = [
     ],
   },
   {
-    trackingCode: '3B8R55K2W9T',
+    trackingCode: '3B8R55K2W9T6L',
     status: 'Processing',
     createdAt: '2026-09-17T11:00:00Z',
     details: {

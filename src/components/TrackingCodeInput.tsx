@@ -29,8 +29,8 @@ export const TrackingCodeInput: React.FC<TrackingCodeInputProps> = ({
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const rawVal = e.target.value;
-    // Strip non-alphanumeric characters immediately, enforce max 11
-    const cleaned = rawVal.replace(/[^a-zA-Z0-9]/g, '').slice(0, 11).toUpperCase();
+    // Strip non-alphanumeric characters immediately, enforce max 13
+    const cleaned = rawVal.replace(/[^a-zA-Z0-9]/g, '').slice(0, 13).toUpperCase();
     setCode(cleaned);
 
     if (errorMessage) {
@@ -50,7 +50,7 @@ export const TrackingCodeInput: React.FC<TrackingCodeInputProps> = ({
 
     const validation = validateTrackingCode(code);
     if (!validation.isValid || !validation.normalizedCode) {
-      setErrorMessage(validation.error || 'Please enter a valid 11-character alphanumeric tracking code.');
+      setErrorMessage(validation.error || 'Please enter a valid 13-character alphanumeric tracking code.');
       return;
     }
 
@@ -81,14 +81,14 @@ export const TrackingCodeInput: React.FC<TrackingCodeInputProps> = ({
             </label>
             <span
               className={`text-xs font-mono font-medium ${
-                code.length === 11
+                code.length === 13
                   ? variant === 'hero' ? 'text-[#FFE600]' : 'text-amber-600 font-bold'
                   : code.length > 0
                   ? variant === 'hero' ? 'text-slate-400' : 'text-slate-600'
                   : variant === 'hero' ? 'text-slate-600' : 'text-slate-400'
               }`}
             >
-              {code.length}/11 chars
+              {code.length}/13 chars
             </span>
           </div>
         )}
@@ -107,9 +107,9 @@ export const TrackingCodeInput: React.FC<TrackingCodeInputProps> = ({
               type="text"
               value={code}
               onChange={handleChange}
-              placeholder="Enter 11-character tracking code"
+              placeholder="Enter 13-character tracking code"
               autoFocus={autoFocus}
-              maxLength={11}
+              maxLength={13}
               autoComplete="off"
               spellCheck="false"
               className={`w-full px-4 py-3.5 bg-transparent font-mono text-base md:text-lg font-bold tracking-wider placeholder:font-sans placeholder:text-sm placeholder:font-normal placeholder:text-slate-400 focus:outline-none uppercase ${
@@ -171,7 +171,7 @@ export const TrackingCodeInput: React.FC<TrackingCodeInputProps> = ({
             <span className="font-medium text-slate-500">Try example:</span>
             <button
               type="button"
-              onClick={() => handleSampleClick('TRK7A92X4B1')}
+              onClick={() => handleSampleClick('TRK7A92X4B19C')}
               className={`px-2 py-0.5 rounded font-mono text-[11px] font-bold border transition-colors cursor-pointer ${
                 variant === 'hero'
                   ? 'bg-[#1E232F] text-[#FFE600] hover:bg-[#2B3242] border-[#2B3242]'
@@ -179,11 +179,11 @@ export const TrackingCodeInput: React.FC<TrackingCodeInputProps> = ({
               }`}
               title="Laptop shipment in transit"
             >
-              TRK7A92X4B1
+              TRK7A92X4B19C
             </button>
             <button
               type="button"
-              onClick={() => handleSampleClick('8F2K91M7Q4Z')}
+              onClick={() => handleSampleClick('8F2K91M7Q4Z2P')}
               className={`px-2 py-0.5 rounded font-mono text-[11px] font-bold border transition-colors cursor-pointer ${
                 variant === 'hero'
                   ? 'bg-[#1E232F] text-slate-300 hover:text-white hover:bg-[#2B3242] border-[#2B3242]'
@@ -191,7 +191,7 @@ export const TrackingCodeInput: React.FC<TrackingCodeInputProps> = ({
               }`}
               title="Medical shipment out for delivery"
             >
-              8F2K91M7Q4Z
+              8F2K91M7Q4Z2P
             </button>
           </div>
         </div>
@@ -203,7 +203,7 @@ export const TrackingCodeInput: React.FC<TrackingCodeInputProps> = ({
               <Info className="w-4 h-4" />
             </div>
             <p className="leading-relaxed">
-              Your tracking code is <strong className="text-slate-900">11 characters</strong> and can include both letters and numbers (e.g. <span className="font-mono text-slate-900 font-semibold">TRK7A92X4B1</span>).
+              Your tracking code is <strong className="text-slate-900">13 characters</strong> and must include both letters and numbers (e.g. <span className="font-mono text-slate-900 font-semibold">TRK7A92X4B19C</span>).
             </p>
           </div>
         )}
